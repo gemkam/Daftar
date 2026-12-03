@@ -5191,13 +5191,16 @@ html.mobile-os .tbx-nav a.mob-only { display: flex !important; }
 
 /* ================= Customers (CRM), Quotations, Leave requests (27 Nov 2026) ================= */
 .login { align-content: center; gap: 28px; }
-.login-feat { width: 100%; max-width: 760px; text-align: center; }
+/* Feature grid on login (4 Dec 2026, Kamran: grid, not a long list): 2 across on phone, 3 on tablet, 4 on computer */
+.login-feat { width: 100%; max-width: 860px; text-align: center; }
 .login-feat h2 { font-family: var(--display); color: var(--heading); font-size: 20px; margin: 0 0 12px; }
-.login-feat ul { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(170px, 1fr)); gap: 8px; text-align: start; }
-.login-feat li { display: grid; grid-template-columns: 28px 1fr; column-gap: 6px; background: var(--surface); border: 1px solid var(--line); border-radius: 12px; padding: 8px 10px; }
-.login-feat li span { grid-row: span 2; font-size: 20px; line-height: 1.2; }
-.login-feat li b { font-size: 14px; }
-.login-feat li small { color: var(--muted); font-size: 12px; line-height: 1.3; }
+.login-feat ul { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+.login-feat li { display: flex; flex-direction: column; align-items: center; gap: 4px; text-align: center; background: var(--surface); border: 1px solid var(--line); border-radius: 12px; padding: 10px 8px; min-width: 0; }
+.login-feat li span { font-size: 24px; line-height: 1; }
+.login-feat li b { font-size: 13px; line-height: 1.25; }
+.login-feat li small { color: var(--muted); font-size: 11px; line-height: 1.3; }
+@media (min-width: 600px) { .login-feat ul { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+@media (min-width: 900px) { .login-feat ul { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 10px; } .login-feat li b { font-size: 14px; } .login-feat li small { font-size: 12px; } }
 .login-feat > p { margin: 12px 0 0; font-size: 13px; }
 
 .qm-msg { margin: 8px 0; }
