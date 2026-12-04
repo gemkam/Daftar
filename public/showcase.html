@@ -1,0 +1,219 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Daftar Office System</title>
+<meta name="description" content="One office system for all your companies: bills, salaries, staff, inventory, transport and VAT. By KS TECH LLC, Muscat.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://daftar-gemkam.vercel.app/showcase">
+<meta property="og:title" content="Daftar Office System">
+<meta property="og:description" content="One office system for all your companies: bills, salaries, staff, inventory, transport and VAT. By KS TECH LLC, Muscat.">
+<meta property="og:image" content="https://daftar-gemkam.vercel.app/daftar-logo.png">
+<meta name="twitter:card" content="summary">
+<link rel="icon" href="/daftar-logo.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@700&family=Inter:wght@400;500;600;700&family=Tajawal:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://unpkg.com/@phosphor-icons/web@2.1.1/src/regular/style.css">
+<style>
+/* VOICE: calm, clear, business-like brochure for Omani SME owners; minimal scrolling.
+   IDEA: the company "daftar" (register book) with tabbed pages instead of one long scroll.
+   PICTURE: an icon grid of the 14 modules; tap one to read it.
+   COLOUR and TYPE: Daftar brand: deep ink with gold; Cinzel wordmark, Inter / Tajawal text.
+   LAYOUT: short hero, sticky tabs, one panel at a time, sticky WhatsApp bar on phones. */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0f1012);--ink:light-dark(#16171a,#ecebe6);--mute:light-dark(#5b5e66,#a3a5ab);--line:light-dark(#e6e3da,#2a2b30);--card:light-dark(#faf8f3,#17181c);--gold:#c9a24b;--gold2:light-dark(#8a6a1f,#e2c27a);--night:#111214}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Inter,system-ui,sans-serif;overflow-x:clip}
+html[dir=rtl] body{font-family:Tajawal,Inter,system-ui,sans-serif}
+h1,h2,h3{line-height:1.1;text-wrap:balance;margin:0}
+.wrap{max-width:1100px;margin:0 auto;padding:0 max(4vw,16px)}
+a{color:inherit}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:46px;padding:0 18px;border-radius:10px;font:inherit;font-weight:600;text-decoration:none;border:1px solid transparent;cursor:pointer}
+.gold{background:var(--gold);color:#16130b}
+button:focus-visible,a:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+.hero{background:var(--night);color:#f3efe4;padding:14px 0 22px}
+.row{display:flex;align-items:center;gap:10px}
+.mark{font-family:Cinzel,serif;font-weight:700;letter-spacing:.06em;font-size:22px;color:var(--gold)}
+.by{font-size:13px;color:#a9a59a}
+.lang{margin-inline-start:auto;background:transparent;color:#f3efe4;border:1px solid #4a4840;border-radius:10px;min-height:44px;min-width:52px;font:inherit;font-weight:700;cursor:pointer}
+.hero h1{font-size:clamp(26px,4vw,40px);margin-top:18px}
+.hero p{color:#bdb8aa;margin:8px 0 0;max-width:60ch}
+.cta{display:flex;gap:10px;flex-wrap:wrap;margin-top:16px}
+.line{border-color:#5a564b;color:#f3efe4}
+@media(max-width:520px){.cta .btn{flex:1}}
+</style>
+<header class="hero"><div class="wrap">
+  <div class="row"><span class="mark">DAFTAR</span><span class="by" data-t="by">by KS TECH LLC</span><button class="lang" id="lang" aria-label="Switch language">ع</button></div>
+  <h1 data-t="h1">One office system for all your companies</h1>
+  <p data-t="lead">Bills, salaries, staff, inventory, transport and VAT in one place. Enter it once, it shows up everywhere.</p>
+  <div class="cta">
+    <a class="btn gold" href="https://wa.me/96897312049" data-t="book">Book a walkthrough</a>
+    <a class="btn line" href="/login" data-t="live">Open live system</a>
+  </div>
+</div></header>
+
+<style>
+.tabs{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line)}
+.tabs .wrap{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:4px;padding-block:6px}
+.tab{background:transparent;border:0;border-radius:10px;min-height:48px;font:inherit;font-size:14px;font-weight:600;color:var(--mute);cursor:pointer;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;padding:4px}
+.tab i{font-size:20px}
+.tab[aria-selected=true]{background:var(--card);color:var(--ink);box-shadow:inset 0 -3px 0 var(--gold)}
+.panel{padding:18px 0 90px}
+.panel[hidden]{display:none}
+.panel h2{font-size:clamp(20px,2.6vw,26px);margin-bottom:12px}
+</style>
+<nav class="tabs" role="tablist"><div class="wrap">
+  <button class="tab" role="tab" data-p="mods"><i class="ph ph-squares-four"></i><span data-t="t1">Modules</span></button>
+  <button class="tab" role="tab" data-p="flow"><i class="ph ph-share-network"></i><span data-t="t2">Connected</span></button>
+  <button class="tab" role="tab" data-p="feat"><i class="ph ph-star"></i><span data-t="t3">Features</span></button>
+  <button class="tab" role="tab" data-p="users"><i class="ph ph-user-circle"></i><span data-t="t4">Who uses it</span></button>
+</div></nav>
+
+<style>
+.detail{grid-column:1/-1;display:flex;gap:12px;align-items:flex-start;background:var(--card);border:1px solid var(--gold);border-radius:14px;padding:14px;animation:op .2s ease-out}
+@keyframes op{from{opacity:0;transform:translateY(-4px)}}
+.detail i{font-size:30px;color:var(--gold2);flex:none}
+.detail h3{font-size:17px}
+.detail p{margin:4px 0 0;color:var(--mute);font-size:15px}
+.grid{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:8px}
+.ic{background:transparent;border:1px solid var(--line);border-radius:12px;padding:10px 4px;font:inherit;font-size:12.5px;font-weight:600;color:var(--ink);cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:6px;text-align:center;min-height:84px;line-height:1.2}
+.ic i{font-size:24px;color:var(--gold2)}
+.ic[aria-pressed=true]{border-color:var(--gold);background:var(--card)}
+.hint{font-size:13px;color:var(--mute);margin-top:10px}
+@media(max-width:860px){.grid{grid-template-columns:repeat(4,minmax(0,1fr))}}
+@media(max-width:420px){.grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
+</style>
+<main class="wrap">
+<section class="panel" id="mods">
+  <div class="grid" id="grid"></div>
+  <p class="hint" data-t="hint">Tap a module to read about it. Tap again to close.</p>
+</section>
+
+<style>
+.hub{display:flex;align-items:center;gap:10px;background:var(--gold);color:#16130b;border-radius:14px;padding:12px 14px;font-weight:700;margin-bottom:12px}
+.hub i{font-size:26px}
+.hub small{display:block;font-weight:500}
+.links{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+.links li{border:1px solid var(--line);border-radius:12px;padding:10px 12px}
+.links .ft{display:flex;flex-wrap:wrap;align-items:center;gap:6px;font-weight:700}
+.links .ft i{color:var(--gold2)}
+html[dir=rtl] .links .ft i{transform:scaleX(-1)}
+.links small{display:block;color:var(--mute);font-size:14px;margin-top:2px}
+</style>
+<section class="panel" id="flow" hidden>
+  <div class="hub"><i class="ph ph-database"></i><span data-t="db">One database for every module<small>No copying between Excel sheets. No numbers that disagree.</small></span></div>
+  <ul class="links" id="links"></ul>
+</section>
+
+<style>
+.fl{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.fl>div{display:flex;gap:10px;align-items:flex-start;border:1px solid var(--line);border-radius:12px;padding:12px}
+.fl i{font-size:24px;color:var(--gold2);flex:none}
+.fl h3{font-size:15px}
+.fl p{margin:2px 0 0;color:var(--mute);font-size:14px}
+@media(max-width:600px){.fl{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="panel" id="feat" hidden><div class="fl" id="fl"></div></section>
+
+<section class="panel" id="users" hidden><div class="fl" id="ul"></div>
+  <p class="hint" data-t="sample">Ask us for a login to try the system with sample companies.</p>
+</section>
+</main>
+
+<style>
+.bot{position:fixed;inset-inline:0;bottom:0;z-index:6;background:var(--night);color:#f3efe4;border-top:1px solid #2a2a2e}
+.bot .wrap{display:flex;align-items:center;gap:12px;padding-block:10px}
+.bot .who{font-size:13px;line-height:1.35;color:#bdb8aa}
+.bot .who b{color:#f3efe4;font-size:14px}
+.bot .btn{flex:none;padding:0 14px}
+.bot #share{margin-inline-start:auto}
+@media(max-width:560px){.bot .em{display:none}.bot .btn span{display:none}.bot .btn i{font-size:22px}}
+</style>
+<div class="bot"><div class="wrap">
+  <div class="who"><b>Kamran Zia Siddiquee</b><br><span dir="ltr">+968 9731 2049</span><span class="em"> · kzstech000@gmail.com</span></div>
+  <a class="btn line" id="share" href="#"><i class="ph ph-share-network"></i><span data-t="sh">Share</span></a>
+  <a class="btn gold" style="margin-inline-start:0" href="https://wa.me/96897312049"><i class="ph ph-whatsapp-logo"></i><span data-t="wa">WhatsApp</span></a>
+</div></div>
+
+<script>
+{
+const M=[
+['receipt','Bills','Record every bill with department and status. Verifier checks, Chairman approves.','الفواتير الواردة','سجّل كل فاتورة بالقسم والحالة. المدقق يراجع والرئيس يعتمد.'],
+['file-text','Invoices','Invoices and payment receipts on your letterhead with VAT and auto numbering.','الفواتير الصادرة','فواتير وإيصالات على ورق شركتك مع الضريبة وترقيم تلقائي.'],
+['table','Expenses','Monthly spending by department, with budgets that warn you before you overspend.','المصروفات','المصروفات الشهرية حسب القسم مع ميزانيات تنبهك قبل التجاوز.'],
+['coins','Petty cash','Small daily cash spending and top ups for each company.','النثريات','المصروفات النقدية اليومية والتعبئة لكل شركة.'],
+['money','Salary','Salary sheet with allowances and deductions. Each employee gets a private slip link.','الرواتب','كشف رواتب مع البدلات والخصومات ورابط قسيمة خاص لكل موظف.'],
+['users-three','Personnel','Office staff, site staff, drivers and subcontractors with their documents.','الموظفون','موظفو المكتب والموقع والسائقون والمقاولون مع وثائقهم.'],
+['calendar-check','Attendance','Daily attendance. Working days go straight to the salary sheet.','الحضور','حضور يومي وأيام العمل تنتقل مباشرة إلى الرواتب.'],
+['shield-check','Documents','Resident card, visa, VOC and Mulkiya expiry dates with reminders.','الوثائق','تواريخ انتهاء البطاقة والتأشيرة والسجل والملكية مع تنبيهات.'],
+['percent','VAT return','VAT figures for the period, prepared from your bills and invoices.','الضريبة','أرقام ضريبة القيمة المضافة من فواتيرك الواردة والصادرة.'],
+['bank','Accounts','Bank and cash accounts for each company in one view.','الحسابات','حسابات البنك والنقد لكل شركة في شاشة واحدة.'],
+['chart-pie-slice','Reports','Budget vs actual, cash flow and unpaid bills by age, with one tap PDF.','التقارير','الميزانية مقابل الفعلي والتدفق النقدي والفواتير المتأخرة مع PDF.'],
+['seal-check','Approvals','Bills go from data entry to verifier to Chairman, with a record of who approved what.','الاعتمادات','الفواتير من الإدخال إلى المدقق ثم الرئيس مع سجل لكل اعتماد.'],
+['package','Inventory','Office, kitchen and cleaning stock with stock in, stock out and low stock alerts.','المخزون','مخزون المكتب والمطبخ والتنظيف مع الوارد والصادر وتنبيه النقص.'],
+['truck','Transport','Trips, vehicles, diesel, maintenance and driver allowance. Drivers get their own login.','النقل','الرحلات والمركبات والديزل والصيانة وبدل السائق مع دخول للسائق.']];
+const L=[
+['Transport','Expenses','Diesel, salaries and maintenance post automatically.','النقل','المصروفات','الديزل والرواتب والصيانة تُسجّل تلقائياً.'],
+['Receipts','Expenses','A saved receipt is added to company expenses.','الإيصالات','المصروفات','الإيصال المحفوظ يُضاف لمصروفات الشركة.'],
+['Attendance','Salary','Working days fill the salary sheet.','الحضور','الرواتب','أيام العمل تملأ كشف الرواتب.'],
+['Bills and invoices','VAT and reports','Totals and VAT come from the same entries.','الفواتير','الضريبة والتقارير','المجاميع والضريبة من نفس القيود.'],
+['Staff and vehicles','Alerts','Expiry dates become Home page reminders.','الموظفون والمركبات','التنبيهات','تواريخ الانتهاء تصبح تنبيهات في الرئيسية.']];
+const F=[
+['buildings','Many companies','Run several companies. Each user sees only what you allow.','عدة شركات','أدر عدة شركات وكل مستخدم يرى ما تسمح به فقط.'],
+['translate','English and Arabic','Switch the whole system with one button.','عربي وإنجليزي','بدّل النظام بالكامل بزر واحد.'],
+['robot','AI assistant','Ask in English, Arabic, Urdu or Roman Urdu what is pending or how to do a task.','مساعد ذكي','اسأل بالعربية أو الإنجليزية أو الأردية عن المعلّق أو طريقة أي مهمة.'],
+['bell-ringing','Alerts','Approvals waiting, unpaid bills, renewals and low stock, most urgent first.','التنبيهات','اعتمادات منتظرة وفواتير متأخرة وتجديدات ونقص مخزون، الأهم أولاً.'],
+['export','Excel and PDF','Export or print any table with the columns you choose.','Excel و PDF','صدّر أو اطبع أي جدول بالأعمدة التي تختارها.'],
+['device-mobile','Any device','Works in the browser on phone, tablet and computer.','أي جهاز','يعمل في المتصفح على الهاتف والجهاز اللوحي والكمبيوتر.']];
+const U=[
+['crown','Chairman','Approves bills and sees the group summary.','الرئيس','يعتمد الفواتير ويرى الملخص العام.'],
+['gear','Administrator','Manages companies, users and page access.','المسؤول','يدير الشركات والمستخدمين والصلاحيات.'],
+['check-square','Verifier','Checks bills before the Chairman.','المدقق','يراجع الفواتير قبل الرئيس.'],
+['keyboard','Accountant','Enters bills, receipts, salaries and attendance.','المحاسب','يدخل الفواتير والإيصالات والرواتب والحضور.'],
+['eye','Viewer','Read only, for partners or auditors.','مشاهد','اطلاع فقط للشركاء أو المدققين.'],
+['steering-wheel','Driver','Own login for trips and allowance.','السائق','دخول خاص للرحلات والبدل.']];
+const T={by:'من KS TECH LLC',h1:'نظام مكتبي واحد لكل شركاتك',lead:'الفواتير والرواتب والموظفون والمخزون والنقل والضريبة في مكان واحد. أدخلها مرة وتظهر في كل مكان.',book:'احجز عرضاً',live:'افتح النظام',t1:'الوحدات',t2:'الترابط',t3:'المزايا',t4:'المستخدمون',hint:'اضغط على أي وحدة لقراءة تفاصيلها، واضغط مرة أخرى للإغلاق.',db:'قاعدة بيانات واحدة لكل الوحدات<small>لا نسخ بين ملفات Excel ولا أرقام متضاربة.</small>',sample:'اطلب حساباً لتجربة النظام بشركات تجريبية.',wa:'واتساب',sh:'مشاركة'};
+const LINK='https://daftar-gemkam.vercel.app/showcase';
+document.getElementById('share').href='https://wa.me/?text='+encodeURIComponent('Daftar Office System\n\nOne system for bills salaries staff inventory transport and VAT\n\nTake a look here\n'+LINK);
+const E={};document.querySelectorAll('[data-t]').forEach(n=>E[n.dataset.t]=n.innerHTML);
+let ar=false,sel=-1,tab='mods';
+const $=id=>document.getElementById(id);
+const showMod=()=>{
+  const g=$('grid');g.querySelector('.detail')?.remove();
+  const bs=[...g.querySelectorAll('.ic')];
+  bs.forEach((b,i)=>b.setAttribute('aria-pressed',i===sel));
+  if(sel<0)return;
+  const cols=getComputedStyle(g).gridTemplateColumns.split(' ').length||1;
+  const end=Math.min(bs.length-1,Math.floor(sel/cols)*cols+cols-1);
+  const m=M[sel],d=document.createElement('div');d.className='detail';
+  d.innerHTML=`<i class="ph ph-${m[0]}"></i><div><h3>${ar?m[3]:m[1]}</h3><p>${ar?m[4]:m[2]}</p></div>`;
+  bs[end].after(d)};
+addEventListener('resize',()=>{if(sel>=0)showMod()});
+const card=x=>`<div><i class="ph ph-${x[0]}"></i><div><h3>${ar?x[3]:x[1]}</h3><p>${ar?x[4]:x[2]}</p></div></div>`;
+const draw=()=>{
+  $('grid').innerHTML=M.map((m,i)=>`<button class="ic" data-i="${i}"><i class="ph ph-${m[0]}"></i>${ar?m[3]:m[1]}</button>`).join('');
+  showMod();
+  $('links').innerHTML=L.map(l=>`<li><div class="ft">${ar?l[3]:l[0]}<i class="ph ph-arrow-right"></i>${ar?l[4]:l[1]}</div><small>${ar?l[5]:l[2]}</small></li>`).join('');
+  $('fl').innerHTML=F.map(card).join('');$('ul').innerHTML=U.map(card).join('');
+  document.querySelectorAll('[data-t]').forEach(n=>{n.innerHTML=ar&&T[n.dataset.t]?T[n.dataset.t]:E[n.dataset.t]});
+  document.documentElement.lang=ar?'ar':'en';document.documentElement.dir=ar?'rtl':'ltr';
+  $('lang').textContent=ar?'EN':'ع';
+};
+const go=p=>{tab=p;document.querySelectorAll('.tab').forEach(t=>t.setAttribute('aria-selected',t.dataset.p===p));
+  document.querySelectorAll('.panel').forEach(s=>s.hidden=s.id!==p)};
+$('grid').addEventListener('click',e=>{const b=e.target.closest('.ic');if(b){const i=+b.dataset.i;sel=sel===i?-1:i;showMod()}});
+document.querySelectorAll('.tab').forEach(t=>t.addEventListener('click',()=>{go(t.dataset.p);const y=document.querySelector('.tabs').offsetTop;if(scrollY>y)scrollTo({top:y})}));
+$('lang').addEventListener('click',()=>{ar=!ar;try{localStorage.setItem('daftar-lang',ar?'ar':'en')}catch(e){}draw()});
+try{ar=localStorage.getItem('daftar-lang')==='ar'}catch(e){}
+draw();go('mods');
+}
+</script>
+</body>
+</html>
