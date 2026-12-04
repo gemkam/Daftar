@@ -1,0 +1,42 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#16967a"/><stop offset="1" stop-color="#0b5f55"/></linearGradient>
+    <linearGradient id="gd" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#f2bd45"/><stop offset=".55" stop-color="#e8a92a"/><stop offset="1" stop-color="#c98a17"/></linearGradient>
+  </defs>
+  <rect width="512" height="512" rx="112" fill="url(#bg)"/>
+  <!-- spokes from the shared database to each part of the business -->
+  <g stroke="#ffffff" stroke-width="12" stroke-linecap="round" opacity=".9">
+    <line x1="256" y1="256" x2="134" y2="134"/><line x1="256" y1="256" x2="378" y2="134"/>
+    <line x1="256" y1="256" x2="134" y2="378"/><line x1="256" y1="256" x2="378" y2="378"/>
+  </g>
+  <g fill="#ffffff"><circle cx="134" cy="134" r="66"/><circle cx="378" cy="134" r="66"/><circle cx="134" cy="378" r="66"/><circle cx="378" cy="378" r="66"/></g>
+  <!-- truck -->
+  <g transform="translate(134 136)" fill="#0f7a68">
+    <rect x="-40" y="-24" width="50" height="34" rx="4"/>
+    <path d="M14 -14h14l12 14v20h-26z"/>
+    <circle cx="-24" cy="16" r="10" stroke="#fff" stroke-width="5"/><circle cx="26" cy="16" r="10" stroke="#fff" stroke-width="5"/>
+  </g>
+  <!-- people: chairman, staff, drivers -->
+  <g transform="translate(378 138)" fill="#0f7a68">
+    <circle cx="-16" cy="-18" r="13"/><path d="M-42 26a26 24 0 0 1 52 0z"/>
+    <circle cx="18" cy="-12" r="11"/><path d="M-2 26a22 21 0 0 1 44 0z" opacity=".75"/>
+  </g>
+  <!-- money in and out -->
+  <g transform="translate(134 378)">
+    <circle r="22" fill="#e8a92a"/><circle r="13" fill="none" stroke="#fff" stroke-width="4"/>
+    <path d="M-38 14v-34m-10 10l10-12 10 12" stroke="#0f7a68" stroke-width="7" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M38 -14v34m-10 -10l10 12 10-12" stroke="#0f7a68" stroke-width="7" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+  </g>
+  <!-- invoices and reports -->
+  <g transform="translate(378 378)">
+    <rect x="-26" y="-34" width="52" height="66" rx="6" fill="#0f7a68"/>
+    <g stroke="#fff" stroke-width="5" stroke-linecap="round"><line x1="-14" y1="-18" x2="14" y2="-18"/><line x1="-14" y1="-6" x2="14" y2="-6"/></g>
+    <g fill="#e8a92a"><rect x="-14" y="10" width="7" height="12"/><rect x="-3" y="4" width="7" height="18"/><rect x="8" y="-2" width="7" height="24"/></g>
+  </g>
+  <!-- the shared database in the middle -->
+  <g>
+    <path d="M196 214v84c0 14 27 26 60 26s60-12 60-26v-84z" fill="url(#gd)" stroke="#0b5f55" stroke-width="8"/>
+    <path d="M196 242c0 14 27 26 60 26s60-12 60-26M196 270c0 14 27 26 60 26s60-12 60-26" fill="none" stroke="#0b5f55" stroke-width="7"/>
+    <ellipse cx="256" cy="214" rx="60" ry="24" fill="#f7cf6a" stroke="#0b5f55" stroke-width="8"/>
+  </g>
+</svg>
