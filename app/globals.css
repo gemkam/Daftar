@@ -5299,3 +5299,6 @@ html.mobile-os .tbx-nav a.mob-only { display: flex !important; }
 .login-show .ls-arrow { margin-inline-start: auto; font-size: 26px; opacity: .6; }
 .login-show:hover, .login-show:focus-visible { border-color: var(--accent, #6a4fc9); }
 [dir=rtl] .login-show .ls-arrow { transform: scaleX(-1); }
+
+/* Login: Daftar icon above the title (5 Dec 2026) */
+.login-logo { display: block; width: 84px; height: 84px; margin: 0 auto 4px; border-radius: 20px; box-shadow: 0 8px 20px -8px rgba(11,95,85,.55); }
