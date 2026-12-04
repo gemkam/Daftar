@@ -82,7 +82,7 @@ button:focus-visible,a:focus-visible{outline:3px solid var(--gold);outline-offse
 .detail i{font-size:30px;color:var(--gold2);flex:none}
 .detail h3{font-size:17px}
 .detail p{margin:4px 0 0;color:var(--mute);font-size:15px}
-.grid{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:8px}
+.grid{display:grid;grid-template-columns:repeat(8,minmax(0,1fr));gap:8px}
 .ic{background:transparent;border:1px solid var(--line);border-radius:12px;padding:10px 4px;font:inherit;font-size:12.5px;font-weight:600;color:var(--ink);cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:6px;text-align:center;min-height:84px;line-height:1.2}
 .ic i{font-size:24px;color:var(--gold2)}
 .ic[aria-pressed=true]{border-color:var(--gold);background:var(--card)}
@@ -145,16 +145,18 @@ html[dir=rtl] .links .ft i{transform:scaleX(-1)}
 <script>
 {
 const M=[
-['receipt','Bills','Record every bill with department and status. Verifier checks, Chairman approves.','الفواتير الواردة','سجّل كل فاتورة بالقسم والحالة. المدقق يراجع والرئيس يعتمد.'],
-['file-text','Invoices','Invoices and payment receipts on your letterhead with VAT and auto numbering.','الفواتير الصادرة','فواتير وإيصالات على ورق شركتك مع الضريبة وترقيم تلقائي.'],
+['receipt','Bills','AI reads the bill for you. Verifier checks, Chairman approves.','الفواتير الواردة','الذكاء الاصطناعي يقرأ الفاتورة عنك. المدقق يراجع والرئيس يعتمد.'],
+['file-text','Invoices and VAT','Fawtara-ready e-invoices with QR code in Arabic and English, payment receipts and auto numbering.','الفواتير والضريبة','فواتير إلكترونية جاهزة لفوترة مع رمز QR بالعربية والإنجليزية وإيصالات وترقيم تلقائي.'],
+['note-pencil','Quotations','Make a quote, send it as PDF on WhatsApp, then turn it into an invoice with one tap.','عروض الأسعار','جهّز عرض السعر وأرسله PDF على واتساب ثم حوّله إلى فاتورة بضغطة.'],
+['handshake','Customers (CRM)','Leads, follow-ups and your sales pipeline in one list.','العملاء','العملاء المحتملون والمتابعات ومراحل البيع في قائمة واحدة.'],
 ['table','Expenses','Monthly spending by department, with budgets that warn you before you overspend.','المصروفات','المصروفات الشهرية حسب القسم مع ميزانيات تنبهك قبل التجاوز.'],
 ['coins','Petty cash','Small daily cash spending and top ups for each company.','النثريات','المصروفات النقدية اليومية والتعبئة لكل شركة.'],
 ['money','Salary','Salary sheet with allowances and deductions. Each employee gets a private slip link.','الرواتب','كشف رواتب مع البدلات والخصومات ورابط قسيمة خاص لكل موظف.'],
 ['users-three','Personnel','Office staff, site staff, drivers and subcontractors with their documents.','الموظفون','موظفو المكتب والموقع والسائقون والمقاولون مع وثائقهم.'],
-['calendar-check','Attendance','Daily attendance. Working days go straight to the salary sheet.','الحضور','حضور يومي وأيام العمل تنتقل مباشرة إلى الرواتب.'],
-['shield-check','Documents','Resident card, visa, VOC and Mulkiya expiry dates with reminders.','الوثائق','تواريخ انتهاء البطاقة والتأشيرة والسجل والملكية مع تنبيهات.'],
+['calendar-check','Attendance','Daily attendance and leave requests. Working days go straight to the salary sheet.','الحضور','حضور يومي وطلبات إجازة وأيام العمل تنتقل مباشرة إلى الرواتب.'],
+['shield-check','Documents','CR, resident card, visa, VOC and Mulkiya expiry dates with reminders.','الوثائق','تواريخ انتهاء البطاقة والتأشيرة والسجل والملكية مع تنبيهات.'],
 ['percent','VAT return','VAT figures for the period, prepared from your bills and invoices.','الضريبة','أرقام ضريبة القيمة المضافة من فواتيرك الواردة والصادرة.'],
-['bank','Accounts','Bank and cash accounts for each company in one view.','الحسابات','حسابات البنك والنقد لكل شركة في شاشة واحدة.'],
+['bank','Accounts','Bank and cash, profit and loss and balance sheet for each company.','الحسابات','البنك والنقد والأرباح والخسائر والميزانية العمومية لكل شركة.'],
 ['chart-pie-slice','Reports','Budget vs actual, cash flow and unpaid bills by age, with one tap PDF.','التقارير','الميزانية مقابل الفعلي والتدفق النقدي والفواتير المتأخرة مع PDF.'],
 ['seal-check','Approvals','Bills go from data entry to verifier to Chairman, with a record of who approved what.','الاعتمادات','الفواتير من الإدخال إلى المدقق ثم الرئيس مع سجل لكل اعتماد.'],
 ['package','Inventory','Office, kitchen and cleaning stock with stock in, stock out and low stock alerts.','المخزون','مخزون المكتب والمطبخ والتنظيف مع الوارد والصادر وتنبيه النقص.'],
