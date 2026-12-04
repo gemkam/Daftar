@@ -44,6 +44,7 @@ export default function LoginPage() {
     <div className="login">
       <LangSwitch className="login-lang" />
       <form className="login-card panel" onSubmit={submit}>
+        <img src="/daftar-icon.svg" alt="Daftar" className="login-logo" width="84" height="84" />
         <h1>Daftar Office System</h1>
         {out && <div className="logout-note">✅ You have logged out. Nothing is shown until you log in again.</div>}
         {error && <div className="error">{error}</div>}
