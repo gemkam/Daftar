@@ -18,6 +18,7 @@ import EditToggle from '@/components/EditToggle';
 import ColumnPicker from '@/components/ColumnPicker';
 import PaperPreview from '@/components/PaperPreview';
 import { shortOf, hasShort, FUELS } from '@/lib/docShort';
+import { rateApplies, rateOptsFor, rateText, litresOf, extraPaid } from '@/lib/fuelRates';
 import { lockEdit, requestEditPassword } from '@/lib/editLock';
 import DocFiles from '@/components/DocFiles';
 import BillVerify, { readBillPaper, isApproved } from '@/components/BillVerify';
@@ -128,7 +129,12 @@ function BillRow({ f, set, canPick, co, saving, onSave, onCancel, sugg = {}, pic
       <td>{inp('party', 'Paid to', { autoFocus: !f.id, list: 'br-party' })}</td>
       <td>{inp('receipt_no', 'Receipt No.')}</td>
       <td>{inp('vehicle_no', 'Vehicle No.', { list: 'br-veh' })}</td>
-      <td><select className="br-in" value={f.fuel} onChange={(e) => set('fuel', e.target.value)}><option value="">Not fuel</option>{FUELS.map((x) => <option key={x} value={x}>{x}</option>)}</select></td>
+      <td><select className="br-in" value={f.fuel} onChange={(e) => { set('fuel', e.target.value); set('rate', ''); }}><option value="">Not fuel</option>{FUELS.map((x) => <option key={x} value={x}>{x}</option>)}</select></td>
+      <td>{rateApplies(f.doc_date) && rateOptsFor(f.fuel).length ? (
+        <select className="br-in" value={f.rate || ''} onChange={(e) => set('rate', e.target.value)} aria-label="Rate">
+          <option value="">Choose rate</option>{rateOptsFor(f.fuel).map(([k, v, l]) => <option key={k} value={k}>{l} {v.toFixed(3)}</option>)}
+        </select>) : <span className="muted">–</span>}</td>
+      <td className="num">{(() => { const l = rateApplies(f.doc_date) ? litresOf(tot, f.fuel, f.rate) : null; return l ? `${l.toFixed(2)} L` : <span className="muted">–</span>; })()}</td>
       <td className="num">{money('sub', 'Without VAT', onSub)}</td>
       <td className="num">
         <div className="br-vat">{money('vat', '0.000', onVat)}
@@ -379,13 +385,13 @@ function DocsPage() {
   function billForm(d) {
     if (!d) {
       const last = (list || [])[0];
-      return { id: null, doc_no: nextNo(), doc_date: todayISO(), party: '', receipt_no: '', vehicle_no: '', fuel: '', vat_no: '', vat: '', sub: '', amount: '',
+      return { id: null, doc_no: nextNo(), doc_date: todayISO(), party: '', receipt_no: '', vehicle_no: '', fuel: '', rate: '', vat_no: '', vat: '', sub: '', amount: '',
         department: last?.department || (DEPARTMENTS[co] || [])[0] || '', extra: {}, newFiles: [], oldFiles: 0 };
     }
     const x = shortOf(d);
     const fg = billFig(d); // scanned bill: the printed figures as they are
     return { id: d.id, doc_no: d.doc_no, doc_date: d.doc_date || todayISO(), party: d.party || '', receipt_no: x.receipt_no || '', vehicle_no: x.vehicle_no || '',
-      fuel: x.fuel || '', vat_no: x.vat_no || '', vat: fg.vat > 0 ? fg.vat.toFixed(3) : '', sub: fg.sub === null ? '' : fg.sub.toFixed(3), amount: fg.total.toFixed(3), department: d.department || '', extra: { ...(d.extra || {}) }, newFiles: [], oldFiles: (d.files || []).length };
+      fuel: x.fuel || '', rate: x.rate || '', vat_no: x.vat_no || '', vat: fg.vat > 0 ? fg.vat.toFixed(3) : '', sub: fg.sub === null ? '' : fg.sub.toFixed(3), amount: fg.total.toFixed(3), department: d.department || '', extra: { ...(d.extra || {}) }, newFiles: [], oldFiles: (d.files || []).length };
   }
   const startRow = (d) => { if (rowSaving) return; setRow(billForm(d)); };
   const setR = (k, v) => setRow((f) => ({ ...f, [k]: v }));
@@ -444,6 +450,7 @@ function DocsPage() {
     const columns = [
       { key: 'no', label: hl('no', 'No.') }, { key: 'date', label: hl('date', 'Date') }, { key: 'party', label: hl('party', K.party) },
       { key: 'receipt_no', label: hl('receipt_no', 'Receipt No.') }, { key: 'vehicle_no', label: hl('vehicle_no', 'Vehicle No.') }, { key: 'fuel', label: hl('fuel', 'Fuel') },
+      { key: 'rate', label: 'Rate' }, { key: 'litres', label: 'Litres', num: true },
       { key: 'sub', label: hl('sub', 'Subtotal'), num: true }, { key: 'vat', label: hl('vat', 'VAT 5%'), num: true }, { key: 'grand', label: hl('grand', 'Grand Total'), num: true },
       { key: 'vat_no', label: hl('vat_no', 'VAT No.') },
       ...(kind === 'receipt' ? [{ key: 'department', label: hl('department', 'Department') }] : []),
@@ -452,6 +459,7 @@ function DocsPage() {
     const rows = shown.filter((d) => cpOpen.includes(d.id)).map((d) => {
       const x = shortOf(d); const fg = billFig(d); const sub = fg.sub ?? 0; const tot = fg.total; const vt = fg.vat;
       const cells = { no: d.doc_no, date: fmtD(d.doc_date), party: d.party, receipt_no: x.receipt_no, vehicle_no: x.vehicle_no, fuel: x.fuel,
+        rate: rateApplies(d.doc_date) ? rateText(x.fuel, x.rate) : '', litres: (() => { const l = rateApplies(d.doc_date) ? litresOf(tot, x.fuel, x.rate) : null; return l ? l.toFixed(2) : ''; })(),
         sub: fg.sub === null ? '' : f3(sub), vat: f3(vt), grand: f3(tot), vat_no: x.vat_no, department: d.department || '' };
       xcols.forEach((c) => { cells[`x:${c.key}`] = (d.extra || {})[c.key] || ''; });
       return { id: d.id, label: `${d.doc_no} · ${fmtD(d.doc_date)} · ${d.party || ''} · ${f3(tot)}`, cells, nums: { sub, vat: vt, grand: tot } };
@@ -475,7 +483,7 @@ function DocsPage() {
   const [rowSt, setRowSt] = useState({}); // id -> 'saving' | 'saved' | 'err'
   const savingIds = useRef(new Set());
   const updForms = (fn) => setForms((m) => { const nx = fn(m); formsRef.current = nx; return nx; });
-  const FORM_KEYS = ['doc_date', 'party', 'receipt_no', 'vehicle_no', 'fuel', 'vat_no', 'vat', 'sub', 'amount', 'department'];
+  const FORM_KEYS = ['doc_date', 'party', 'receipt_no', 'vehicle_no', 'fuel', 'rate', 'vat_no', 'vat', 'sub', 'amount', 'department'];
   const num3 = (v) => (v === '' || v === null || v === undefined ? '' : r3(v).toFixed(3));
   const isDirty = (f, d) => {
     const o = billForm(d);
@@ -566,7 +574,7 @@ function DocsPage() {
       company: co, kind: 'receipt', doc_no: f.doc_no || null, doc_date: f.doc_date || todayISO(), party: f.party.trim(),
       party_vat: f.vat_no || null, items, vat_pct: pct, department: f.department || null,
       extra: Object.fromEntries(Object.entries({ ...(before?.extra || {}), ...(f.extra || {}) }).map(([k, v]) => [k, String(v ?? '').trim()]).filter(([, v]) => v)),
-      scan: { ...(before?.scan || {}), receipt_no: rno, vehicle_no: f.vehicle_no.trim(), fuel: f.fuel, vat_no: f.vat_no.trim(), amount: total, vat_amount: vat, sub: keepPaper ? (before.scan.sub ?? null) : sub },
+      scan: { ...(before?.scan || {}), receipt_no: rno, vehicle_no: f.vehicle_no.trim(), fuel: f.fuel, rate: rateApplies(f.doc_date) && f.fuel ? (f.rate || '') : '', vat_no: f.vat_no.trim(), amount: total, vat_amount: vat, sub: keepPaper ? (before.scan.sub ?? null) : sub },
       updated_at: new Date().toISOString()
     };
     if (f.fuel) { rec.head = 'Vehicle Running and Maintenance'; rec.category = f.fuel; }
@@ -1008,6 +1016,16 @@ function DocsPage() {
                         </select>
                       )}
                     </label>
+                    {rateApplies(doc.doc_date) && rateOptsFor(x.fuel).length > 0 && (
+                      <label><span>Rate</span>
+                        {ro ? <b>{rateText(x.fuel, x.rate) || '-'}</b> : (
+                          <select value={x.rate || ''} onChange={(e) => setS('rate', e.target.value)}>
+                            <option value="">Choose rate</option>{rateOptsFor(x.fuel).map(([k, v, l]) => <option key={k} value={k}>{l} {v.toFixed(3)}</option>)}
+                          </select>
+                        )}
+                        {x.rate && n(x.amount) > 0 ? <small className="muted">{litresOf(n(x.amount), x.fuel, x.rate)?.toFixed(2)} litres</small> : null}
+                      </label>
+                    )}
                     {box('vat_no', 'VAT No.')}
                     <label><span>Amount</span><b>{x.amount === null || x.amount === undefined || x.amount === '' ? '-' : <Omr v={n(x.amount)} />}</b>
                       {n(x.vat_amount) ? <small className="muted">VAT {fmt3(x.vat_amount)} inside</small> : null}</label>
@@ -1038,7 +1056,7 @@ function DocsPage() {
     const x = shortOf(d);
     const tot = billFig(d).total;
     return [d.doc_no, fmtD(d.doc_date), d.doc_date, d.party, d.party_details, d.party_vat, (d.items || []).map((i) => `${i.desc} ${i.amount}`).join(' '),
-      x.receipt_no, x.vehicle_no, String(x.vehicle_no || '').replace(/[\s/-]/g, ''), x.fuel, x.vat_no, x.amount, tot.toFixed(3),
+      x.receipt_no, x.vehicle_no, String(x.vehicle_no || '').replace(/[\s/-]/g, ''), x.fuel, x.rate, x.rate ? rateText(x.fuel, x.rate) : '', x.vat_no, x.amount, tot.toFixed(3),
       d.payment_method, d.department, d.head, d.category, d.notes, d.signatory, d.created_by, KINDS[d.kind]?.one].filter(Boolean).join(' ').toLowerCase();
   };
   const words = q.toLowerCase().split(/\s+/).filter(Boolean);
@@ -1177,7 +1195,7 @@ function DocsPage() {
         <div className="iv-table-wrap">
           {hideCss && <style>{hideCss}</style>}
           <table className="iv-list" style={{ width: '100%', borderCollapse: 'collapse' }}>
-            <thead><tr>{canEdit && <th className="dx-c"><input type="checkbox" aria-label="Select all" checked={!!shown.length && picked.length === shown.length} onChange={() => setPicked(picked.length === shown.length ? [] : shown.map((d) => d.id))} /></th>}{kind === 'receipt' && <th>{hl('paper', 'Bill paper')}</th>}{kind === 'receipt' && <th>Verification</th>}<th>{hl('no', 'No.')}</th><th>{hl('date', 'Date')}</th><th>{hl('party', K.party)}</th><th>{hl('receipt_no', 'Receipt No.')}</th><th>{hl('vehicle_no', 'Vehicle No.')}</th><th>{hl('fuel', 'Fuel')}</th><th className="num">{hl('sub', 'Subtotal')}</th><th className="num">{hl('vat', 'VAT 5%')}</th><th className="num">{hl('grand', 'Grand Total')}</th><th>{hl('vat_no', 'VAT No.')}</th>{kind === 'receipt' && <th>{hl('department', 'Department')}</th>}{xcols.map((c) => <th key={c.key}>{c.name}</th>)}{kind === 'receipt' && canEdit && <th />}</tr></thead>
+            <thead><tr>{canEdit && <th className="dx-c"><input type="checkbox" aria-label="Select all" checked={!!shown.length && picked.length === shown.length} onChange={() => setPicked(picked.length === shown.length ? [] : shown.map((d) => d.id))} /></th>}{kind === 'receipt' && <th>{hl('paper', 'Bill paper')}</th>}{kind === 'receipt' && <th>Verification</th>}<th>{hl('no', 'No.')}</th><th>{hl('date', 'Date')}</th><th>{hl('party', K.party)}</th><th>{hl('receipt_no', 'Receipt No.')}</th><th>{hl('vehicle_no', 'Vehicle No.')}</th><th>{hl('fuel', 'Fuel')}</th><th>Rate</th><th className="num">Litres</th><th className="num">{hl('sub', 'Subtotal')}</th><th className="num">{hl('vat', 'VAT 5%')}</th><th className="num">{hl('grand', 'Grand Total')}</th><th>{hl('vat_no', 'VAT No.')}</th>{kind === 'receipt' && <th>{hl('department', 'Department')}</th>}{xcols.map((c) => <th key={c.key}>{c.name}</th>)}{kind === 'receipt' && canEdit && <th />}</tr></thead>
             <tbody>
               {kind === 'receipt' && row && !row.id && <BillRow f={row} set={setBill} sugg={sugg} xcols={xcols} canPick={canEdit} co={co} saving={rowSaving} onSave={saveRow} onCancel={() => setRow(null)} />}
               {shown.map((d) => kind === 'receipt' && canEdit ? (
@@ -1208,6 +1226,16 @@ function DocsPage() {
                     <td className="dx-rno">{x.receipt_no}</td>
                     <td>{x.vehicle_no}</td>
                     <td>{x.fuel ? <span className={`dx-fuel f-${x.fuel.toLowerCase()}`}>{x.fuel}</span> : ''}</td>
+                    {(() => {
+                      const on = rateApplies(d.doc_date) && rateOptsFor(x.fuel).length;
+                      if (!on) return (<><td className="muted">–</td><td className="num muted">–</td></>);
+                      const l = litresOf(totalOf(d), x.fuel, x.rate); const ex = extraPaid(totalOf(d), x.fuel, x.rate);
+                      return (<>
+                        <td>{x.rate ? <span className={`tag ${x.rate === 'Normal' ? 'due' : 'ok'}`}>{rateText(x.fuel, x.rate)}</span> : <span className="tag warn">Choose rate</span>}
+                          {ex > 0 && <small className="fr-extra">+{ex.toFixed(3)} OMR without card</small>}</td>
+                        <td className="num">{l ? `${l.toFixed(2)} L` : <span className="muted">–</span>}</td>
+                      </>);
+                    })()}
                     {(() => { const fg = billFig(d); return (<>
                       <td className="num">{fg.sub === null ? '' : <Omr v={fg.sub} />}</td>
                       <td className="num">{fg.vat > 0 ? <Omr v={fg.vat} /> : <span className="muted">0</span>}</td>

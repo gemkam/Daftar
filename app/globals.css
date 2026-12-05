@@ -5307,3 +5307,6 @@ html.mobile-os .tbx-nav a.mob-only { display: flex !important; }
 .mini-table { width: 100%; max-width: 480px; border-collapse: collapse; margin-top: 8px; font-size: 14px; }
 .mini-table th, .mini-table td { padding: 6px 10px; border-bottom: 1px solid var(--line); text-align: start; }
 .mini-table td:nth-child(n+2), .mini-table th:nth-child(n+2) { text-align: end; }
+
+/* Bills: fuel rate (5 Dec 2026) */
+.fr-extra { display: block; color: var(--red); font-size: 12px; margin-top: 2px; white-space: nowrap; }
