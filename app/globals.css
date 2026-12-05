@@ -5302,3 +5302,8 @@ html.mobile-os .tbx-nav a.mob-only { display: flex !important; }
 
 /* Login: Daftar icon above the title (5 Dec 2026) */
 .login-logo { display: block; width: 84px; height: 84px; margin: 0 auto 4px; border-radius: 20px; box-shadow: 0 8px 20px -8px rgba(11,95,85,.55); }
+
+/* Vehicles: earlier diesel rates (5 Dec 2026) */
+.mini-table { width: 100%; max-width: 480px; border-collapse: collapse; margin-top: 8px; font-size: 14px; }
+.mini-table th, .mini-table td { padding: 6px 10px; border-bottom: 1px solid var(--line); text-align: start; }
+.mini-table td:nth-child(n+2), .mini-table th:nth-child(n+2) { text-align: end; }
