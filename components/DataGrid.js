@@ -47,7 +47,7 @@ function FilterMenu({ col, values, selected, sorted, pos, onApply, onSort, onClo
       <div className="dg-fhead">{col.label}</div>
       <button type="button" className={`dg-fsort ${sorted === 'asc' ? 'on' : ''}`} onClick={() => onSort('asc')}>↑ Sort A → Z{col.type === 'number' ? ' (small to big)' : ''}</button>
       <button type="button" className={`dg-fsort ${sorted === 'desc' ? 'on' : ''}`} onClick={() => onSort('desc')}>↓ Sort Z → A{col.type === 'number' ? ' (big to small)' : ''}</button>
-      <input className="dg-fsearch" placeholder="Search" value={q} onChange={(e) => setQ(e.target.value)} autoFocus />
+      <input className="dg-fsearch" placeholder="Search" value={q} onChange={(e) => setQ(e.target.value)} autoFocus={typeof window !== 'undefined' && !!window.matchMedia?.('(pointer: fine)').matches} />
       <div className="dg-flist">
         <label className="dg-fall"><input type="checkbox" checked={allOn} onChange={toggleAll} /> (Select all{q ? ' shown' : ''})</label>
         {shown.map(([v, n]) => (

@@ -161,7 +161,9 @@ function Menu({ menu, onClose }) {
   useEffect(() => {
     const out = (e) => { if (box.current && !box.current.contains(e.target) && !e.target.closest?.('.tf-btn')) onClose(); };
     const esc = (e) => { if (e.key === 'Escape') onClose(); };
-    const away = () => onClose();
+    // phones: the keyboard opening resizes the window; only close when the WIDTH changes (turning the phone) (5 Dec 2026)
+    const w0 = window.innerWidth;
+    const away = () => { if (Math.abs(window.innerWidth - w0) > 40) onClose(); };
     document.addEventListener('mousedown', out);
     document.addEventListener('touchstart', out);
     document.addEventListener('keydown', esc);
@@ -176,7 +178,7 @@ function Menu({ menu, onClose }) {
   return createPortal(
     <div ref={box} className="dg-fmenu" style={{ left: menu.left, top: menu.top }} role="dialog" aria-label={`Filter ${menu.label}`}>
       <div className="dg-fhead">{menu.label}</div>
-      <input className="dg-fsearch" placeholder="Search" value={q} onChange={(e) => setQ(e.target.value)} autoFocus />
+      <input className="dg-fsearch" placeholder="Search" value={q} onChange={(e) => setQ(e.target.value)} autoFocus={typeof window !== 'undefined' && !!window.matchMedia?.('(pointer: fine)').matches} />
       <div className="dg-flist">
         <label className="dg-fall"><input type="checkbox" checked={allOn} onChange={toggleAll} /> (Select all{q ? ' shown' : ''})</label>
         {shown.map(([v, n]) => (
