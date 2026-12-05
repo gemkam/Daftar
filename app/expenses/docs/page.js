@@ -126,15 +126,15 @@ function BillRow({ f, set, canPick, co, saving, onSave, onCancel, sugg = {}, pic
       <td className="bv-keep" onClick={stop}>{verify || <span className="muted">After save</span>}</td>
       <td className="iv-list-no">{f.doc_no}</td>
       <td><DateInput className="br-in" value={f.doc_date || ''} onChange={(v) => set('doc_date', v)} /></td>
-      <td>{inp('party', 'Paid to', { autoFocus: !f.id, list: 'br-party' })}</td>
-      <td>{inp('receipt_no', 'Receipt No.')}</td>
-      <td>{inp('vehicle_no', 'Vehicle No.', { list: 'br-veh' })}</td>
-      <td><select className="br-in" value={f.fuel} onChange={(e) => { set('fuel', e.target.value); set('rate', ''); }}><option value="">Not fuel</option>{FUELS.map((x) => <option key={x} value={x}>{x}</option>)}</select></td>
       <td>{rateApplies(f.doc_date) && rateOptsFor(f.fuel).length ? (
         <select className="br-in" value={f.rate || ''} onChange={(e) => set('rate', e.target.value)} aria-label="Rate">
           <option value="">Choose rate</option>{rateOptsFor(f.fuel).map(([k, v, l]) => <option key={k} value={k}>{l} {v.toFixed(3)}</option>)}
         </select>) : <span className="muted">–</span>}</td>
       <td className="num">{(() => { const l = rateApplies(f.doc_date) ? litresOf(tot, f.fuel, f.rate) : null; return l ? `${l.toFixed(2)} L` : <span className="muted">–</span>; })()}</td>
+      <td>{inp('party', 'Paid to', { autoFocus: !f.id, list: 'br-party' })}</td>
+      <td>{inp('receipt_no', 'Receipt No.')}</td>
+      <td>{inp('vehicle_no', 'Vehicle No.', { list: 'br-veh' })}</td>
+      <td><select className="br-in" value={f.fuel} onChange={(e) => { set('fuel', e.target.value); set('rate', ''); }}><option value="">Not fuel</option>{FUELS.map((x) => <option key={x} value={x}>{x}</option>)}</select></td>
       <td className="num">{money('sub', 'Without VAT', onSub)}</td>
       <td className="num">
         <div className="br-vat">{money('vat', '0.000', onVat)}
@@ -448,9 +448,8 @@ function DocsPage() {
     const cpOpen = onScreen || shown.map((d) => d.id);
     const f3 = (v) => r3(v).toFixed(3);
     const columns = [
-      { key: 'no', label: hl('no', 'No.') }, { key: 'date', label: hl('date', 'Date') }, { key: 'party', label: hl('party', K.party) },
+      { key: 'no', label: hl('no', 'No.') }, { key: 'date', label: hl('date', 'Date') }, { key: 'rate', label: 'Rate' }, { key: 'litres', label: 'Litres', num: true }, { key: 'party', label: hl('party', K.party) },
       { key: 'receipt_no', label: hl('receipt_no', 'Receipt No.') }, { key: 'vehicle_no', label: hl('vehicle_no', 'Vehicle No.') }, { key: 'fuel', label: hl('fuel', 'Fuel') },
-      { key: 'rate', label: 'Rate' }, { key: 'litres', label: 'Litres', num: true },
       { key: 'sub', label: hl('sub', 'Subtotal'), num: true }, { key: 'vat', label: hl('vat', 'VAT 5%'), num: true }, { key: 'grand', label: hl('grand', 'Grand Total'), num: true },
       { key: 'vat_no', label: hl('vat_no', 'VAT No.') },
       ...(kind === 'receipt' ? [{ key: 'department', label: hl('department', 'Department') }] : []),
@@ -1066,7 +1065,7 @@ function DocsPage() {
   // columns in table order (cells are hidden by position)
   const pickCols = [
     ...(kind === 'receipt' ? [['paper', 'Bill paper'], ['verify', 'Verification']] : []),
-    ['no', 'No.'], ['date', 'Date'], ['party', K.party], ['receipt_no', 'Receipt No.'], ['vehicle_no', 'Vehicle No.'], ['fuel', 'Fuel'],
+    ['no', 'No.'], ['date', 'Date'], ['rate', 'Rate'], ['litres', 'Litres'], ['party', K.party], ['receipt_no', 'Receipt No.'], ['vehicle_no', 'Vehicle No.'], ['fuel', 'Fuel'],
     ['sub', 'Subtotal'], ['vat', 'VAT 5%'], ['grand', 'Grand Total'], ['vat_no', 'VAT No.'],
     ...(kind === 'receipt' ? [['department', 'Department']] : []),
     ...xcols.map((c) => [`x:${c.key}`, c.name]),
@@ -1195,7 +1194,7 @@ function DocsPage() {
         <div className="iv-table-wrap">
           {hideCss && <style>{hideCss}</style>}
           <table className="iv-list" style={{ width: '100%', borderCollapse: 'collapse' }}>
-            <thead><tr>{canEdit && <th className="dx-c"><input type="checkbox" aria-label="Select all" checked={!!shown.length && picked.length === shown.length} onChange={() => setPicked(picked.length === shown.length ? [] : shown.map((d) => d.id))} /></th>}{kind === 'receipt' && <th>{hl('paper', 'Bill paper')}</th>}{kind === 'receipt' && <th>Verification</th>}<th>{hl('no', 'No.')}</th><th>{hl('date', 'Date')}</th><th>{hl('party', K.party)}</th><th>{hl('receipt_no', 'Receipt No.')}</th><th>{hl('vehicle_no', 'Vehicle No.')}</th><th>{hl('fuel', 'Fuel')}</th><th>Rate</th><th className="num">Litres</th><th className="num">{hl('sub', 'Subtotal')}</th><th className="num">{hl('vat', 'VAT 5%')}</th><th className="num">{hl('grand', 'Grand Total')}</th><th>{hl('vat_no', 'VAT No.')}</th>{kind === 'receipt' && <th>{hl('department', 'Department')}</th>}{xcols.map((c) => <th key={c.key}>{c.name}</th>)}{kind === 'receipt' && canEdit && <th />}</tr></thead>
+            <thead><tr>{canEdit && <th className="dx-c"><input type="checkbox" aria-label="Select all" checked={!!shown.length && picked.length === shown.length} onChange={() => setPicked(picked.length === shown.length ? [] : shown.map((d) => d.id))} /></th>}{kind === 'receipt' && <th>{hl('paper', 'Bill paper')}</th>}{kind === 'receipt' && <th>Verification</th>}<th>{hl('no', 'No.')}</th><th>{hl('date', 'Date')}</th><th>Rate</th><th className="num">Litres</th><th>{hl('party', K.party)}</th><th>{hl('receipt_no', 'Receipt No.')}</th><th>{hl('vehicle_no', 'Vehicle No.')}</th><th>{hl('fuel', 'Fuel')}</th><th className="num">{hl('sub', 'Subtotal')}</th><th className="num">{hl('vat', 'VAT 5%')}</th><th className="num">{hl('grand', 'Grand Total')}</th><th>{hl('vat_no', 'VAT No.')}</th>{kind === 'receipt' && <th>{hl('department', 'Department')}</th>}{xcols.map((c) => <th key={c.key}>{c.name}</th>)}{kind === 'receipt' && canEdit && <th />}</tr></thead>
             <tbody>
               {kind === 'receipt' && row && !row.id && <BillRow f={row} set={setBill} sugg={sugg} xcols={xcols} canPick={canEdit} co={co} saving={rowSaving} onSave={saveRow} onCancel={() => setRow(null)} />}
               {shown.map((d) => kind === 'receipt' && canEdit ? (
@@ -1221,21 +1220,22 @@ function DocsPage() {
                   {kind === 'receipt' && <td className="bv-keep"><BillVerify d={d} list={list} canVerify={canVerifyBill(U, d.company)} me={me} flash={flash} onChanged={load} /></td>}
                   <td className="iv-list-no">{d.doc_no}{(d.files || []).length ? ' 📎' : ''}</td>
                   <td>{fmtD(d.doc_date)}</td>
+                  {(() => {
+                    const x = shortOf(d);
+                    const on = rateApplies(d.doc_date) && rateOptsFor(x.fuel).length;
+                    if (!on) return (<><td className="muted">–</td><td className="num muted">–</td></>);
+                    const l = litresOf(totalOf(d), x.fuel, x.rate); const ex = extraPaid(totalOf(d), x.fuel, x.rate);
+                    return (<>
+                      <td>{x.rate ? <span className={`tag ${x.rate === 'Normal' ? 'due' : 'ok'}`}>{rateText(x.fuel, x.rate)}</span> : <span className="tag warn">Choose rate</span>}
+                        {ex > 0 && <small className="fr-extra">+{ex.toFixed(3)} OMR without card</small>}</td>
+                      <td className="num">{l ? `${l.toFixed(2)} L` : <span className="muted">–</span>}</td>
+                    </>);
+                  })()}
                   <td>{d.party}</td>
                   {(() => { const x = shortOf(d); return (<>
                     <td className="dx-rno">{x.receipt_no}</td>
                     <td>{x.vehicle_no}</td>
                     <td>{x.fuel ? <span className={`dx-fuel f-${x.fuel.toLowerCase()}`}>{x.fuel}</span> : ''}</td>
-                    {(() => {
-                      const on = rateApplies(d.doc_date) && rateOptsFor(x.fuel).length;
-                      if (!on) return (<><td className="muted">–</td><td className="num muted">–</td></>);
-                      const l = litresOf(totalOf(d), x.fuel, x.rate); const ex = extraPaid(totalOf(d), x.fuel, x.rate);
-                      return (<>
-                        <td>{x.rate ? <span className={`tag ${x.rate === 'Normal' ? 'due' : 'ok'}`}>{rateText(x.fuel, x.rate)}</span> : <span className="tag warn">Choose rate</span>}
-                          {ex > 0 && <small className="fr-extra">+{ex.toFixed(3)} OMR without card</small>}</td>
-                        <td className="num">{l ? `${l.toFixed(2)} L` : <span className="muted">–</span>}</td>
-                      </>);
-                    })()}
                     {(() => { const fg = billFig(d); return (<>
                       <td className="num">{fg.sub === null ? '' : <Omr v={fg.sub} />}</td>
                       <td className="num">{fg.vat > 0 ? <Omr v={fg.vat} /> : <span className="muted">0</span>}</td>
