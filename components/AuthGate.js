@@ -199,7 +199,8 @@ export default function AuthGate({ children, adminOnly = false, ownerOnly = fals
 
   // Sitemap and Timeline moved to the right side, just before Day / Night (4 Nov 2026)
   const nav = user.isEntry ? [['/entry', 'Data entry', 'entry'], ['/chat', 'Chat', 'chat']] : [['/', 'Home', 'home']];
-  const sideLinks = user.isEntry || user.isSelf ? [] : [['/sitemap', 'Sitemap', 'map'], ['/timeline', 'Timeline', 'clock']];
+  // Timeline: Administrator only (Owner 5 Dec 2026)
+  const sideLinks = user.isEntry || user.isSelf ? [] : [['/sitemap', 'Sitemap', 'map'], ...(user.isOwner ? [['/timeline', 'Timeline', 'clock']] : [])];
   // Phone / tablet: quick buttons next to Home (on Home the alerts list pushes the tiles far down)
   // Transport lives inside Office Expense (4th tab), so it has no top bar button of its own
   const quick = user.canRead ? [['/inventory', 'Inventory', 'box'], ['/expenses', 'All Companies', 'receipt']] : [];
@@ -228,6 +229,7 @@ export default function AuthGate({ children, adminOnly = false, ownerOnly = fals
   if (ownerOnly && !user.isOwner) blocked = 'Only Administrator can open this page.';
   else if (adminOnly && !user.isAdmin) blocked = 'You need Full access to open this page.';
   if (!blocked && gate?.block) blocked = gate.block;
+  if (!blocked && !user.isOwner && (path === '/timeline' || path.startsWith('/timeline/'))) blocked = 'Only Administrator can open this page.';
   if (!blocked && user.isSelf && SELF_BLOCKED.some((x) => path === x || path.startsWith(`${x}/`))) blocked = 'This page is not part of your company.';
   const adminLocked = !blocked && user.isOwner && isAdminArea(path) && !adminOk && !isAdminOpen();
 

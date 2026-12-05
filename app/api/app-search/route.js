@@ -54,7 +54,7 @@ export async function POST(req) {
   });
 
   const pages = [
-    ['Home (alerts)', '/'], ['Sitemap (every page and where it is)', '/sitemap'], ['Timeline (what was built on which day)', '/timeline'],
+    ['Home (alerts)', '/'], ['Sitemap (every page and where it is)', '/sitemap'], ...(A.all && (u.user?.app_metadata?.role === 'admin') ? [['Timeline (what was built on which day)', '/timeline']] : []),
     ...(A.canAny('docs') ? [['Documents Checklist: Company Docs', '/docs?tab=company'], ['Documents Checklist: Govt License', '/docs?tab=govt'],
       ['Documents Checklist: Cars Docs', '/docs?tab=car'], ['Documents Checklist: Heavy Vehicles', '/docs?tab=heavy'], ['Documents Checklist: Employee Docs', '/docs?tab=employee']] : []),
     ...(A.transport ? [['Transport Expense (monthly summary per driver)', '/transport'], ['Transport Reports', '/transport/reports'],
