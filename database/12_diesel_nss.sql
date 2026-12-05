@@ -16,3 +16,12 @@ insert into public.fuel_rates (month, diesel_std, diesel_nss, updated_by) values
 alter table public.transport_vehicles add column if not exists nss_card text default 'Not checked yet';
 alter table public.transport_vehicles add column if not exists nss_card_no text;
 alter table public.transport_vehicles add constraint transport_vehicles_nss_card_chk check (nss_card in ('Yes','No','Not checked yet'));
+
+-- 5 Dec 2026 later (Owner): the rate is chosen on each BILL instead (Bills: Fuel -> Rate NSS 0.258 / Normal 0.444,
+-- Petrol M91 0.229 / M95 0.239, lib/fuelRates.js, kept in company_docs.scan.rate). Bills before 1 Dec 2026 untouched.
+-- The Vehicles page no longer shows fuel_rates or nss_card (columns kept, unused).
+-- APPLIED migration company_cars_part: transport_vehicles.part may be 'Car' (company cars: 4WD and sedans).
+alter table public.transport_vehicles drop constraint if exists transport_vehicles_part_check;
+alter table public.transport_vehicles add constraint transport_vehicles_part_check check (part in ('Unit','Trailer','Car'));
+-- Demo data added by SQL: cars AN 2201 Land Cruiser, AN 2202 Camry, AN 2203 Kia Cerato, AN 2204 Nissan Sunny;
+-- Al Noor fuel bills PR-AN-0015 to 0026 (1 to 5 Dec 2026), diesel NSS and Normal, petrol M91 and M95.
