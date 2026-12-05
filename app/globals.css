@@ -5310,3 +5310,7 @@ html.mobile-os .tbx-nav a.mob-only { display: flex !important; }
 
 /* Bills: fuel rate (5 Dec 2026) */
 .fr-extra { display: block; color: var(--red); font-size: 12px; margin-top: 2px; white-space: nowrap; }
+
+/* Big numbers stay inside their tiles (5 Dec 2026, components/FitNumbers.js shrinks them when needed) */
+.rp-tile, .kpi, .stat, .sheet-kpis > div, .ac-card { min-width: 0; overflow: hidden; }
+.rp-tile-num, .kpi strong, .stat .value, .sheet-kpis strong, .ac-card strong { display: block; max-width: 100%; overflow: hidden; white-space: nowrap; overflow-wrap: normal; }
