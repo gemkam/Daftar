@@ -235,7 +235,7 @@ function TransportPage() {
         {summary.map((r) => (
           <div key={r.driver.id} className="driver-card">
             <div>
-              <h3>{r.driver.name}</h3>
+              <h3>{r.driver.name} <span className="desig">{(r.driver.designation || '').trim() || 'Driver'}</span></h3>
               <div className="veh">Vehicle # {r.driver.vehicle_no || '–'}</div>
             </div>
             <dl>
