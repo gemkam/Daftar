@@ -1,5 +1,6 @@
 'use client';
 
+import DesigBadge, { desigOf } from '@/components/DesigBadge';
 import { useMyCompanies, useCompanyChoices } from '@/lib/myCompanies';
 import RangeReport from '@/components/RangeReport';
 import { attendanceReport } from '@/lib/rangeReports';
@@ -349,7 +350,7 @@ export default function AttendanceSheet() {
                   return (
                     <tr key={p.id}>
                       <td className="at-name">
-                        <b>{p.name}</b>
+                        <b>{p.name} <DesigBadge text={desigOf(p)} /></b>
                         {canChange && <button type="button" className="at-del" onClick={() => askDelete(p)} title={`Delete all marks of ${p.name} in ${monthLabel(month)}`}>🗑</button>}
                         <small>
                           {hasType ? (

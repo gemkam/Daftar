@@ -11,6 +11,7 @@ import { salaryPayable, vatOf } from '@/lib/transport';
 import CompanyHeader, { COMPANY_NAME } from '@/components/CompanyHeader';
 import { TRANSPORT_ACTION_EVENT, TRANSPORT_RANGE_EVENT, TRANSPORT_ACTIONS } from '@/lib/transportActions';
 import Omr from '@/components/Omr';
+import DesigBadge from '@/components/DesigBadge';
 
 const COMPANY = `${COMPANY_NAME} · Transport Division`;
 
@@ -235,7 +236,7 @@ function TransportPage() {
         {summary.map((r) => (
           <div key={r.driver.id} className="driver-card">
             <div>
-              <h3>{r.driver.name} <span className="desig">{(r.driver.designation || '').trim() || 'Driver'}</span></h3>
+              <h3>{r.driver.name} <DesigBadge text="Driver" /></h3>
               <div className="veh">Vehicle # {r.driver.vehicle_no || '–'}</div>
             </div>
             <dl>

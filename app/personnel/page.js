@@ -1,5 +1,6 @@
 'use client';
 
+import DesigBadge, { desigOf } from '@/components/DesigBadge';
 import { useMyCompanyKeys, mineOnly } from '@/lib/myCompanies';
 import CloseEdit from '@/components/CloseEdit';
 
@@ -307,8 +308,8 @@ function PersonnelPage() {
   const nameCol = (table, width) => ({
     key: 'name', label: 'Name', type: 'text', width,
     render: (r) => (dupOf(table)[r.id]
-      ? <span className="pn-dup-name" title={dupOf(table)[r.id]}>{r.name}<small>⚠ {dupOf(table)[r.id]}</small></span>
-      : r.name)
+      ? <span className="pn-dup-name" title={dupOf(table)[r.id]}>{r.name} <DesigBadge text={desigOf(r, table)} /><small>⚠ {dupOf(table)[r.id]}</small></span>
+      : <>{r.name} <DesigBadge text={desigOf(r, table)} /></>)
   });
   const dupRow = (table) => (r) => (dupOf(table)[r.id] ? 'pn-dup' : '');
   const importSaved = (tb) => {
@@ -627,7 +628,7 @@ function PersonnelPage() {
             {archived.filter((a) => coOk(a.row) && match(a.row)).map(({ table, row }) => (
               <div key={row.id} className="arch-item">
                 <div className="arch-who">
-                  <b>{row.name}</b>
+                  <b>{row.name} <DesigBadge text={desigOf(row, table)} /></b>
                   <small>{[table === 'transport_drivers' ? 'Driver' : table === 'personnel_subcontractors' ? 'Subcontractor' : `${row.staff_type || 'Office'} employee`, CO_SHORT[row.company] || row.company, row.designation || row.department || row.vehicle_no || row.company_name].filter(Boolean).join(' · ')}</small>
                   <small className="arch-when">Archived {new Date(row.archived_at).toLocaleDateString('en-GB')}{row.archived_by ? ` by ${row.archived_by}` : ''}{row.archive_reason ? ` · ${row.archive_reason}` : ''}</small>
                 </div>
